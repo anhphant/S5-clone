@@ -43,7 +43,7 @@ public class S5_CLI {
             logFile = null;
         }
         // runtime limit
-        int runtimeLimit = instance.numberOfItems / 10;
+        int runtimeLimit = 30*60; // 30mins
         if (args.length >= 3)
             runtimeLimit = Integer.parseInt(args[2]);
 
@@ -85,16 +85,14 @@ public class S5_CLI {
            
             starttime = System.currentTimeMillis();
             TTPSolution tempSolution = Optimisation.HT(instance, maxRuntime, true);
-            System.out.println("##################Iteration: " + (iter) + " " + "obj: " + tempSolution.objectiveScore);
+            System.out.println("##################Iteration: " + (iter) + " " + "obj: " + tempSolution.objectiveScore + " best_obj: " + newSolution.objectiveScore);
             if(newSolution == null || tempSolution.objectiveScore > newSolution.objectiveScore){
                 newSolution = tempSolution;
                 updateCount = 0;
             }
             else {
                 updateCount++;
-                if(updateCount >= 100){
-                    //break;
-                }
+                if(updateCount >= 100) break;
             }
             currenttime = System.currentTimeMillis();
            if ((currenttime - startTime) / log_interval >= minutes_passed){
@@ -107,7 +105,7 @@ public class S5_CLI {
         }
         currenttime = System.currentTimeMillis();
         logs.add(new Pair<>(newSolution, (currenttime - startTime)/1000));
-        String results_line = inst + " " + Math.round(newSolution.objectiveScore) + " " + (currenttime - startTime)/1000.0;
+        String results_line = inst + " " + Math.round(newSolution.objectiveScore) + " " + (currenttime - startTime)/1000.0 + " " + newSolution.travelTimeThOP;
 
         System.out.println(results_line);
 

@@ -30,6 +30,9 @@ public class TTPSolution implements Serializable {
     public double finalWeight = Double.POSITIVE_INFINITY;
     public long computationTime = Long.MAX_VALUE;
     
+    // add ThOP TravelTime
+    public double travelTimeThOP = Double.POSITIVE_INFINITY;
+    
     public TTPSolution(int[] tspTour, int[] packingPlan) {
         this.tspTour = tspTour;
         this.packingPlan = packingPlan;
@@ -47,6 +50,7 @@ public class TTPSolution implements Serializable {
         finalCapacityFree = Double.POSITIVE_INFINITY;
         finalWeight = Double.POSITIVE_INFINITY;
         computationTime = Long.MAX_VALUE;
+        travelTimeThOP = Double.POSITIVE_INFINITY;
     }
     
     /* answer() and writeResult(String file) are necessary for the participation in the competition.

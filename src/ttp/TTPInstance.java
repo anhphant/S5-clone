@@ -154,6 +154,8 @@ public class TTPInstance {
      *          "ob" objective value,
      *          "wend" weight of the knapsack at the end of the tour
      */
+
+    
     public void evaluate(TTPSolution solution, boolean printDetails) {
         boolean debugPrint = false;
         
@@ -175,6 +177,7 @@ public class TTPInstance {
         double weightUntilNow = 0;
         solution.finalTravelTime = 0;
         solution.finalProfit = 0;
+        solution.travelTimeThOP = 0;
         
         // the following is used for a different interpretation of "packingPlan"
         int itemsPerCity = solution.packingPlan.length / (solution.tspTour.length-2);
@@ -245,7 +248,11 @@ public class TTPInstance {
            
             // compute the adjusted (effective) distance
             solution.finalTravelTime = solution.finalTravelTime + (distance / (vmax-weightUntilNow*(vmax-vmin)/weightofKnapsack)); // "1-" replaced by "vmax-" on 11/09/2016 based on comment by Christopher Crouch
-            
+
+            if (i < tour.length  - 2){
+                solution.travelTimeThOP = solution.travelTimeThOP + (distance / (vmax-weightUntilNow*(vmax-vmin)/weightofKnapsack)); 
+            }
+
             if (debugPrint) 
             	System.out.println("i="+i+" tour[i]="+tour[i]+" tour[h]="+tour[h]+" distance="+distance+" fp="+solution.finalProfit + " ft=" + solution.finalTravelTime);
             
@@ -282,6 +289,16 @@ public class TTPInstance {
     public void printInstance() {
         printInstance(true);
     }
+
+
+    /*
+        KhangTD: travelTime
+    
+    */
+    public void travelTime(TTPSolution solution, boolean printDetails){
+        
+    }
+
     
     /* 
      * prints the details
