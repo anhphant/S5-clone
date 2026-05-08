@@ -61,7 +61,7 @@ def run_java_command_all_runs(ins, f, type_val, cap, rep):
 	instance = f'{ins}_n{(n - 1)*f}_{type_val}_{c}.ttp'
 
 	JAR_PATH = os.path.join(os.path.dirname(__file__), "S5.jar")
-	command = f'java -Xmx10g -jar "{JAR_PATH}" {instance} large_S5.csv'
+	command = f'java -Xmx10g -jar "{JAR_PATH}" {instance} large_S5.csv 30000'
 
 	print(f"Starting: {instance} (Run {rep + 1}/{number_of_runs})")
 

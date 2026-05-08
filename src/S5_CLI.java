@@ -23,7 +23,8 @@ public class S5_CLI {
 
         // TTP instance path
         final String inst = args[0];
-
+        
+        System.out.println(inst);
         File f = new File(dir_data + spl[0] + "-ttp/" + inst);
         TTPInstance instance = new TTPInstance(f);
 
@@ -68,35 +69,41 @@ public class S5_CLI {
 
         ArrayList<Pair<TTPSolution, Long>> logs = new ArrayList<>();
 
-        long starttime = System.currentTimeMillis();
-        long currenttime = starttime;
+       
+        System.out.println("Systemout: " + maxRuntime);
 
         long minutes_passed = 1;
         long log_interval = 60 * 1000;
 //      System.out.println("");
-        logs.add(new Pair<>(newSolution, new Long(0)));
+        logs.add(new Pair<>(newSolution, 0L));
         int updateCount = 0;
+        int iter = 1;
+        long starttime = System.currentTimeMillis();
+        long currenttime = starttime;
         for(long lastDuration = 0L; currenttime < (startTime + maxRuntime) - lastDuration * 2D; lastDuration = currenttime - starttime)
         {
+           
             starttime = System.currentTimeMillis();
             TTPSolution tempSolution = Optimisation.HT(instance, maxRuntime, true);
+            System.out.println("##################Iteration: " + (iter) + " " + "obj: " + tempSolution.objectiveScore);
             if(newSolution == null || tempSolution.objectiveScore > newSolution.objectiveScore){
                 newSolution = tempSolution;
                 updateCount = 0;
             }
             else {
                 updateCount++;
-                if(updateCount >= 20){
-                    break;
+                if(updateCount >= 100){
+                    //break;
                 }
             }
             currenttime = System.currentTimeMillis();
-//            if ((currenttime - startTime) / log_interval >= minutes_passed){
-//                logs.add(new Pair<>(newSolution, (currenttime - startTime)));
-//                minutes_passed += (currenttime - startTime) / log_interval - minutes_passed + 1;
-//                System.out.println("Time: "+ (currenttime - starttime));
-//                newSolution.printFullForCCode();
-//            }
+           if ((currenttime - startTime) / log_interval >= minutes_passed){
+               //logs.add(new Pair<>(newSolution, (currenttime - startTime)));
+               minutes_passed += (currenttime - startTime) / log_interval - minutes_passed + 1;
+               System.out.println("Time: "+ (currenttime - starttime));
+               //newSolution.printFullForCCode();
+           }
+           iter += 1;
         }
         currenttime = System.currentTimeMillis();
         logs.add(new Pair<>(newSolution, (currenttime - startTime)/1000));

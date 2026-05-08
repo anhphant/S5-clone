@@ -833,13 +833,13 @@ public static TTPSolution insertionReverse(TTPInstance instance, int[] tour, int
         String temp = tourFile.getPath();
 
         int index = temp.indexOf("_");
-		System.out.println(tourFile + " " + temp + " " + index);
+		if (debugPrint) System.out.println(tourFile + " " + temp + " " + index);
         String tspfilename = temp;
         if (index==-1) index = tspfilename.indexOf(".");
 		 String tspresultfilename = System.getProperty("user.dir") + File.separator + temp.substring(0,index)+".linkern.tour."+rnd.nextDouble();
 //        String tspresultfilename = System.getProperty("user.dir") + "/" + temp.substring(0,index)+".linkern.tour.alt";
 
-		System.out.println(tspresultfilename);
+		// System.out.println(tspresultfilename);
 		if (debugPrint) {
             System.out.println("LINKERN: "+tspfilename+ " -o "+tspresultfilename);
         }
@@ -943,10 +943,12 @@ public static TTPSolution insertionReverse(TTPInstance instance, int[] tour, int
            	}
         
         (new File(tspresultfilename)).delete();
-        for (int i = 0; i < result.length; i++) {
-			System.out.println(result[i] + " ");
+		if (debugPrint){
+			for (int i = 0; i < result.length; i++) {
+				System.out.println(result[i] + " ");
+			}
+			System.out.println("\n");
 		}
-		System.out.println("\n");
         return result;
     }
     

@@ -1,0 +1,1 @@
+java -Xmx10g -jar S5.jar a280_n2790_uncorr-similar-weights_10.ttp large_S5.csv 30000 > outtext

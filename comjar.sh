@@ -2,7 +2,7 @@
 set -e
 
 SRC=src
-OUT=../out
+OUT=out
 
 mkdir -p "$OUT"
 
@@ -23,7 +23,7 @@ package_jar() {
 
     printf "Manifest-Version: 1.0\nMain-Class: %s\n\n" "$main_class" > "$manifest_file"
 
-    jar cfm "../${jar_name}.jar" "$manifest_file" -C "$OUT" .
+    jar cfm "${jar_name}.jar" "$manifest_file" -C "$OUT" .
 
     rm "$manifest_file"
 
