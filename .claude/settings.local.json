@@ -1,0 +1,14 @@
+{
+  "permissions": {
+    "allow": [
+      "Bash(java -version)",
+      "Bash(javac -version)",
+      "Bash(jar tf *)",
+      "Bash(javac -cp \"dist/TTP-forDistribution-GECCO2015article.jar\" -d out/ src/S5_CLI.java src/Driver.java src/Pair.java)",
+      "Bash(jar cfm *)",
+      "Bash(javac -d . src/S5_CLI.java)",
+      "Bash(jar cfe *)",
+      "Bash(rm -f *.class)"
+    ]
+  }
+}
